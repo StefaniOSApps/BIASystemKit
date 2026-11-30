@@ -30,10 +30,10 @@ Last checked on 30 November 2026 with Xcode 27.2 and AppleDB.
 
 SwiftPM takes a version as soon as its tag exists, so the tag comes last:
 
-1. Merge everything into `master`. For a new major version, update the version in the README first.
-2. Start the [Release workflow](https://github.com/StefaniOSApps/BIASystemKit/actions/workflows/release.yml) on `master` with the version, or run
+1. Merge everything into `main`. For a new major version, update the version in the README first.
+2. Start the [Release workflow](https://github.com/StefaniOSApps/BIASystemKit/actions/workflows/release.yml) on `main` with the version, or run
    ```bash
-   gh workflow run release.yml --ref master -f version=3.0.0
+   gh workflow run release.yml --ref main -f version=3.0.0
    ```
 3. The workflow checks that the version is valid and newer than the last one, runs CI, checks the version again and creates the tag and the GitHub release with automatically generated notes. The second check matters for a re-run: meanwhile a newer version may be out.
 
