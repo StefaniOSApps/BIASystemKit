@@ -25,3 +25,16 @@ make test DESTINATION='platform=visionOS Simulator,name=Apple Vision Pro'
 - Apple Watch names with the case size, and devices that Xcode no longer lists or does not tell apart, come from [AppleDB](https://appledb.dev).
 
 Last checked on 30 November 2026 with Xcode 27.2 and AppleDB.
+
+## Release process
+
+SwiftPM takes a version as soon as its tag exists, so the tag comes last:
+
+1. Merge everything into `master`. For a new major version, update the version in the README first.
+2. Start the [Release workflow](https://github.com/StefaniOSApps/BIASystemKit/actions/workflows/release.yml) on `master` with the version, or run
+   ```bash
+   gh workflow run release.yml --ref master -f version=3.0.0
+   ```
+3. The workflow checks that the version is valid and newer than the last one, runs CI, then creates the tag and the GitHub release with automatically generated notes.
+
+Versions follow [Semantic Versioning](https://semver.org) without a leading `v`. New devices are a minor version, changes to the public API that break callers a major one.
