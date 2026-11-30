@@ -1,36 +1,21 @@
-// swift-tools-version:5.3
+// swift-tools-version: 6.4
 
 import PackageDescription
 
 let package = Package(
-  name: "BIASystemKit",
-  platforms: [
-    .iOS(.v9)
-  ],
-  products: [
-    .library(
-      name: "BIASystemKit",
-      targets: [
-        "BIASystemKit"
-      ]
-    )
-  ],
-  targets: [
-    .target(
-      name: "BIASystemKit",
-      dependencies: [],
-      resources: [
-        .process("Resources")
-      ]
-    ),
-    .testTarget(
-      name: "BIASystemKitTests",
-      dependencies: [
-        "BIASystemKit"
-      ]
-    )
-  ],
-  swiftLanguageVersions: [
-    .v5
-  ]
+    name: "BIASystemKit",
+    platforms: [
+        .iOS(.v15),
+        .tvOS(.v15),
+        .watchOS(.v9),
+        .visionOS(.v1)
+    ],
+    products: [
+        .library(name: "BIASystemKit", targets: ["BIASystemKit"])
+    ],
+    targets: [
+        .target(name: "BIASystemKit"),
+        .testTarget(name: "BIASystemKitTests", dependencies: ["BIASystemKit"])
+    ],
+    swiftLanguageModes: [.v6]
 )
