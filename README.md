@@ -6,7 +6,7 @@ Names the device an app runs on, for example `iPhone 17 Pro` instead of `iPhone1
 
 | BIASystemKit | Xcode | Platforms                               |
 | ------------ | ----- | --------------------------------------- |
-| 3.x          | 26.2+ | iOS 15, tvOS 15, watchOS 9, visionOS 1  |
+| 3.x          | 27.0+ | iOS 15, tvOS 15, watchOS 9, visionOS 1  |
 | 2.x          | 12.0+ | iOS 9                                   |
 
 ## Installation
