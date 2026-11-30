@@ -7,8 +7,20 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build
+  test:
+    name: Test (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: iOS
+            destination: platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2
+          - name: tvOS
+            destination: platform=tvOS Simulator,name=Apple TV 4K (4th generation),OS=27.2
+          - name: watchOS
+            destination: platform=watchOS Simulator,name=Apple Watch Ultra 4 (49mm),OS=27.2
+          - name: visionOS
+            destination: platform=visionOS Simulator,name=Apple Vision Pro,OS=27.2
     runs-on: xcode-27
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -18,5 +30,39 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build
-        run: xcodebuild build -scheme BIASystemKit -destination 'generic/platform=iOS Simulator'
+      - name: List simulators
+        run: xcrun simctl list devices available
+
+      - name: Run tests
+        env:
+          DESTINATION: ${{ matrix.destination }}
+        run: make test DESTINATION="$DESTINATION"
+
+  lint:
+    name: Lint
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Mint
+        run: brew install mint
+
+      - name: Cache SwiftLint and SwiftFormat
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.mint
+          key: mint-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Mintfile') }}
+
+      - name: Install SwiftLint and SwiftFormat
+        run: make install
+
+      - name: Lint
+        run: make lint
+
+      - name: Check for missing devices
+        run: make devices

@@ -1,0 +1,16 @@
+//
+//  Created by Stefan Nebel on 30.11.26.
+//  Copyright © 2026 Best-iOS-Apps. All rights reserved.
+//
+
+extension DeviceNames {
+    static let iPodTouch: [String: String] = [
+        "iPod1,1": "iPod touch (1st generation)",
+        "iPod2,1": "iPod touch (2nd generation)",
+        "iPod3,1": "iPod touch (3rd generation)",
+        "iPod4,1": "iPod touch (4th generation)",
+        "iPod5,1": "iPod touch (5th generation)",
+        "iPod7,1": "iPod touch (6th generation)",
+        "iPod9,1": "iPod touch (7th generation)"
+    ]
+}
