@@ -42,6 +42,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: List simulators
+        run: xcrun simctl list devices available
+
       - name: Run tests
         env:
           DESTINATION: ${{ matrix.destination }}
