@@ -55,10 +55,30 @@ struct DeviceHelperTests {
     }
 
     @Test
-    @MainActor
-    func `the current device is the simulated one`() throws {
+    func `the machine is the one the kernel reports`() throws {
         // Arrange
-        let simulated = try #require(ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"])
+        var size = 0
+        try #require(sysctlbyname("hw.machine", nil, &size, nil, 0) == 0)
+        var bytes = [UInt8](repeating: 0, count: size)
+        try #require(sysctlbyname("hw.machine", &bytes, &size, nil, 0) == 0)
+        let reported = String(bytes: bytes.prefix { $0 != 0 }, encoding: .utf8)
+
+        // Act
+        let machine = DeviceHelper.machine
+
+        // Assert
+        #expect(machine == reported)
+    }
+
+    @Test
+    @MainActor
+    func `the current device is the one the app runs on`() throws {
+        // Arrange
+        #if targetEnvironment(simulator)
+            let modelName = try #require(ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"])
+        #else
+            let modelName = DeviceHelper.machine
+        #endif
 
         // Act
         #if os(watchOS)
@@ -70,8 +90,8 @@ struct DeviceHelperTests {
         #endif
 
         // Assert
-        #expect(device.modelName == simulated)
-        #expect(device.formattedName != nil)
+        #expect(device.modelName == modelName)
+        #expect(device.formattedName == DeviceNames.all[modelName])
         #expect(device.version == version)
     }
 }

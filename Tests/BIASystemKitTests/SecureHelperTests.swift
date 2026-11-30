@@ -25,12 +25,14 @@ struct SecureHelperTests {
         #expect(!isJailBroken)
     }
 
-    @Test
-    func `the simulator is not jailbroken`() {
-        // Act
-        let isJailBroken = BIAInfo.secure.isJailBroken
+    #if targetEnvironment(simulator)
+        @Test
+        func `the simulator is not jailbroken`() {
+            // Act
+            let isJailBroken = BIAInfo.secure.isJailBroken
 
-        // Assert
-        #expect(!isJailBroken)
-    }
+            // Assert
+            #expect(!isJailBroken)
+        }
+    #endif
 }
