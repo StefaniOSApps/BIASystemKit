@@ -19,7 +19,6 @@ let package = Package(
     .target(
       name: "BIASystemKit",
       dependencies: [],
-      path: "Source",
       resources: [
         .process("Resources")
       ]
