@@ -1,19 +1,4 @@
 <p align="center">
-	<a href="https://github.com/Carthage/Carthage">
-		<img src="https://img.shields.io/badge/language-Swift-orange.svg?style=flat-square" alt="Swift"/>
-	</a>
-	<img src="https://img.shields.io/cocoapods/v/BIASystemKit.svg?style=flat-square" alt="Cocoapods"/>
-	<img src="https://img.shields.io/badge/Carthage-compatible-blue.svg?style=flat-square" alt="Carthage"/>
-	<a href="https://codebeat.co/projects/github-com-stefaniosapps-biasystemkit-master"><img alt="codebeat badge" src="https://codebeat.co/badges/43e4f011-c685-4b7b-b830-9914393eccd9" /></a>
-	<a href="http://cocoapods.org/pods/BIASystemKit">
-		<img src="https://img.shields.io/cocoapods/p/BIASystemKit.svg?style=flat-square" alt="iOS"/>
-	</a>
-	<a href="http://cocoapods.org/pods/BIASystemKit">
-		<img src="https://img.shields.io/cocoapods/l/BIASystemKit.svg?style=flat-square" alt="License"/>
-	</a>
-</p>
-
-<p align="center">
 	<b>
 	BIASystemKit is a Framework for iOS to getting simply the device name!
 	</b>
@@ -21,39 +6,16 @@
 
 ## Installation
 
-### Requirements
+Add the package in Xcode under *File › Add Package Dependencies…* with the URL
 
-
-| Language  | Branch                                                           | Pod version | Xcode version         | iOS version |
-| --------- | ---------------------------------------------------------------- | ----------- | --------------------- | ----------- |
-| Swift 5.3 | [master](https://github.com/StefaniOSApps/BIASystemKit/tree/master) | >= 2.0.x    | Xcode 12.0+           | iOS 9.0+    |
-
-
-
-### CocoaPods
-
-[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
-
-```bash
-$ gem install cocoapods
+```
+https://github.com/StefaniOSApps/BIASystemKit
 ```
 
-To integrate BIASystemKit into your Xcode project using CocoaPods, specify it in your `Podfile`:
+or in a `Package.swift`:
 
-```ruby
-source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '9.0'
-use_frameworks!
-
-target '<Your Target Name>' do
-    pod 'BIASystemKit'
-end
-```
-
-Then, run the following command:
-
-```bash
-$ pod install
+```swift
+.package(url: "https://github.com/StefaniOSApps/BIASystemKit", from: "2.1.0")
 ```
 
 ## Example
