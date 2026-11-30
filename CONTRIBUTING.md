@@ -35,6 +35,6 @@ SwiftPM takes a version as soon as its tag exists, so the tag comes last:
    ```bash
    gh workflow run release.yml --ref master -f version=3.0.0
    ```
-3. The workflow checks that the version is valid and newer than the last one, runs CI, then creates the tag and the GitHub release with automatically generated notes.
+3. The workflow checks that the version is valid and newer than the last one, runs CI, checks the version again and creates the tag and the GitHub release with automatically generated notes. The second check matters for a re-run: meanwhile a newer version may be out.
 
 Versions follow [Semantic Versioning](https://semver.org) without a leading `v`. New devices are a minor version, changes to the public API that break callers a major one.

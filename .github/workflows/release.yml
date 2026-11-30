@@ -52,6 +52,17 @@ jobs:
       contents: write
     runs-on: ubuntu-24.04
     steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate version again
+        env:
+          VERSION: ${{ inputs.version }}
+        run: ./script/validate-version.sh "$VERSION"
+
       - name: Create tag and GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
