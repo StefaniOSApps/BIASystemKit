@@ -13,9 +13,8 @@ lint:
 	mint run swiftformat --lint .
 
 format:
-	mint run swiftlint --autocorrect --quiet
+	mint run swiftlint lint --fix --quiet
 	mint run swiftformat .
-	mint run swiftformat Tests --rules wrapAttributes --funcattributes prev-line
 
 devices:
 	./script/missing-devices.sh

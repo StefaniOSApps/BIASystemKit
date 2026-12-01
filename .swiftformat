@@ -1,6 +1,4 @@
---swiftversion 6.4
---commas inline
---indent 4
---indentcase true
---decimalgrouping 3,0
---disable enumNamespaces, redundantRawValues, unusedArguments, sortImports, blankLinesBetweenImports, redundantSendable, modifierOrder, wrapIfStatementBodies, wrapIfExpressionBodies, redundantSwiftUIGroup
+--swift-version 6.4
+--trailing-commas never
+--func-attributes prev-line
+--enable wrapAttributes

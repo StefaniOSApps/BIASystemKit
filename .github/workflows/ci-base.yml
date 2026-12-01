@@ -14,13 +14,17 @@ jobs:
       matrix:
         include:
           - name: iOS
-            destination: platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2
+            runtime: iOS-27-2
+            device: iPhone 18 Pro
           - name: tvOS
-            destination: platform=tvOS Simulator,name=Apple TV 4K (4th generation),OS=27.2
+            runtime: tvOS-27-2
+            device: Apple TV 4K (4th generation)
           - name: watchOS
-            destination: platform=watchOS Simulator,name=Apple Watch Ultra 4 (49mm),OS=27.2
+            runtime: watchOS-27-2
+            device: Apple Watch Ultra 4 (49mm)
           - name: visionOS
-            destination: platform=visionOS Simulator,name=Apple Vision Pro,OS=27.2
+            runtime: xrOS-27-2
+            device: Apple Vision Pro
     runs-on: xcode-27
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -30,12 +34,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: List simulators
-        run: xcrun simctl list devices available
+      - name: Boot simulator
+        id: simulator
+        env:
+          RUNTIME: com.apple.CoreSimulator.SimRuntime.${{ matrix.runtime }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          udid=$(xcrun simctl list devices available --json |
+            jq -er --arg runtime "$RUNTIME" --arg device "$DEVICE" '[.devices[$runtime][]? | select(.name == $device)][0].udid')
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
 
       - name: Run tests
         env:
-          DESTINATION: ${{ matrix.destination }}
+          DESTINATION: platform=${{ matrix.name }} Simulator,id=${{ steps.simulator.outputs.udid }}
         run: make test DESTINATION="$DESTINATION"
 
   lint:
