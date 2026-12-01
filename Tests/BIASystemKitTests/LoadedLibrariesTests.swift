@@ -8,26 +8,36 @@ import Foundation
 import Testing
 
 struct LoadedLibrariesTests {
+    /// Whether a library is listed before and after it is loaded. A process observes that once, also if tests repeat.
+    private static let observation: (before: Bool, after: Bool)? = {
+        let library = "/usr/lib/libexslt.0.dylib"
+        let before = isListed(library)
+        guard let handle = dlopen(library, RTLD_NOW) else { return nil }
+
+        defer { dlclose(handle) }
+        return (before, isListed(library))
+    }()
+
+    private static func isListed(_ library: String) -> Bool {
+        LoadedLibraries.paths.contains { $0.hasSuffix(library) }
+    }
+
     @Test
     func `a library that is already loaded is listed`() {
         // Act
-        let paths = LoadedLibraries.paths
+        let isListed = Self.isListed("/Foundation")
 
         // Assert
-        #expect(paths.contains { $0.hasSuffix("/Foundation") })
+        #expect(isListed)
     }
 
     @Test
     func `a library that is loaded later is listed`() throws {
-        // Arrange
-        let library = "/usr/lib/libexslt.0.dylib"
-        try #require(!LoadedLibraries.paths.contains { $0.hasSuffix(library) })
-
         // Act
-        let handle = try #require(dlopen(library, RTLD_NOW))
-        defer { dlclose(handle) }
+        let observation = try #require(Self.observation)
 
         // Assert
-        #expect(LoadedLibraries.paths.contains { $0.hasSuffix(library) })
+        #expect(!observation.before)
+        #expect(observation.after)
     }
 }
