@@ -26,6 +26,19 @@ make test DESTINATION='platform=visionOS Simulator,name=Apple Vision Pro'
 
 Last checked on 30 November 2026 with Xcode 27.2 and AppleDB.
 
+## Jailbreak traces
+
+A trace needs a source, must not exist on an untouched device and must not need an [API that requires a reason](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), so no `stat`, `lstat` or `statfs`.
+
+| Trace | Source |
+| ----- | ------ |
+| Cydia, MobileSubstrate, apt | [OWASP MASTG](https://mas.owasp.org/MASTG/knowledge/ios/MASVS-RESILIENCE/MASTG-KNOW-0084/) |
+| Sileo, Zebra | [IOSSecuritySuite](https://github.com/securing/IOSSecuritySuite/blob/master/IOSSecuritySuite/JailbreakChecker.swift) |
+| `/var/jb` | [Theos](https://theos.dev/docs/rootless) |
+| `systemhook.dylib`, `procursus` | [Dopamine](https://github.com/opa334/Dopamine) |
+| TweakInject | [ElleKit](https://github.com/tealbathingsuit/ellekit) |
+| `.jbroot-` | [RootHide](https://github.com/roothide/Bootstrap) |
+
 ## Release process
 
 SwiftPM takes a version as soon as its tag exists, so the tag comes last:

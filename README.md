@@ -56,6 +56,8 @@ BIAInfo.secure.isJailBroken
 
 `device(for:)` belongs to the main actor. In the simulator it describes the simulated device.
 
+`isJailBroken` looks for the files and the loaded libraries of known jailbreaks. It is a hint, since a jailbreak can hide itself, and always `false` in the simulator and on a Mac.
+
 ## Privacy
 
 The package collects no data and uses none of the [APIs that require a reason](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), so it has no privacy manifest.
