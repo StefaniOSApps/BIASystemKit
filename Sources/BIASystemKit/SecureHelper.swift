@@ -4,14 +4,8 @@
 //
 
 import Foundation
-import MachO
 
 public enum SecureHelper {
-    /// Whether the device shows traces of a jailbreak. Always `false` in the simulator and on a Mac.
-    ///
-    /// A jailbreak can hide its traces, so `false` does not prove that the device is untouched.
-    public static let isJailBroken = runsOnDevice && isJailBroken(exists: exists, libraries: { loadedLibraries })
-
     /// Package managers, tweak loaders and the directories a jailbreak installs into.
     private static let files = [
         "/Applications/Cydia.app",
@@ -35,10 +29,11 @@ public enum SecureHelper {
         "/var/jb/"
     ]
 
-    static var loadedLibraries: [String] {
-        (0 ..< _dyld_image_count()).compactMap { index in
-            _dyld_get_image_name(index).map { String(cString: $0) }
-        }
+    /// Whether the device shows traces of a jailbreak. Always `false` in the simulator and on a Mac.
+    ///
+    /// A jailbreak can hide its traces, so `false` does not prove that the device is untouched.
+    public static var isJailBroken: Bool {
+        runsOnDevice && isJailBroken(exists: exists, libraries: { LoadedLibraries.paths })
     }
 
     private static var runsOnDevice: Bool {
@@ -49,9 +44,9 @@ public enum SecureHelper {
         #endif
     }
 
-    static func isJailBroken(exists: (String) -> Bool, libraries: () -> [String]) -> Bool {
+    static func isJailBroken(exists: (String) -> Bool, libraries: () -> Set<String>) -> Bool {
         files.contains(where: exists) || libraries().contains { library in
-            libraryLocations.contains { library.contains($0) }
+            libraryLocations.contains { strstr(library, $0) != nil }
         }
     }
 

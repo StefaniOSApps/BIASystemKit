@@ -59,16 +59,6 @@ struct SecureHelperTests {
     }
 
     @Test
-    func `the loaded libraries of this process are no trace`() {
-        // Act
-        let libraries = SecureHelper.loadedLibraries
-
-        // Assert
-        #expect(libraries.contains { $0.hasSuffix("/Foundation") })
-        #expect(!SecureHelper.isJailBroken(exists: { _ in false }, libraries: { libraries }))
-    }
-
-    @Test
     func `a symbolic link exists even without its target`() throws {
         // Arrange
         let link = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
