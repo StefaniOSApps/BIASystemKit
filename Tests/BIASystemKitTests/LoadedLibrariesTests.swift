@@ -21,10 +21,11 @@ struct LoadedLibrariesTests {
     func `a library that is loaded later is listed`() throws {
         // Arrange
         let library = "/usr/lib/libexslt.0.dylib"
-        _ = LoadedLibraries.paths
+        try #require(!LoadedLibraries.paths.contains { $0.hasSuffix(library) })
 
         // Act
-        try #require(dlopen(library, RTLD_NOW) != nil)
+        let handle = try #require(dlopen(library, RTLD_NOW))
+        defer { dlclose(handle) }
 
         // Assert
         #expect(LoadedLibraries.paths.contains { $0.hasSuffix(library) })
